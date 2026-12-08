@@ -1,0 +1,10 @@
+import {buildWebsite} from '../packages/renderer/src/index.ts';
+import {themedNorthline} from './northline.ts';
+import {createTemplate} from './templates.ts';
+import {makeSection} from '../packages/document/src/section-library.ts';
+import {illustration} from './illustration.ts';
+import {createBlock} from '../packages/document/src/index.ts';
+const vertex=createTemplate();
+const components={...vertex,blocks:[...vertex.blocks,...['gallery-masonry','gallery-slideshow','tabs-content','modal-dialog'].map(id=>makeSection(id,vertex,illustration)),{...createBlock('section','footer-test'),semantic:'footer',children:[createBlock('text','footer-text')]}]};
+const data=[['Northline',themedNorthline],['Vertex',vertex],['Components',components]].map(([name,doc])=>({name,formatted:buildWebsite(doc).quality,compactCss:buildWebsite(doc,{}, {compactCss:true}).quality}));
+console.log(JSON.stringify(data,null,2));

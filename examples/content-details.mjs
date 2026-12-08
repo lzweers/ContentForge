@@ -1,0 +1,15 @@
+import {writeFileSync} from 'node:fs';
+import {blankPage,validateProject} from '../apps/studio/server/project-model.ts';
+import {ensureSharedLayout,configureNavigation} from '../apps/studio/server/page-layouts.ts';
+import {exportSite} from '../apps/studio/app/project-export.ts';
+import {defaultDesign,createBlock} from '../packages/document/src/index.ts';
+const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+const fields=[{key:'name',label:'Name',type:'text'},{key:'summary',label:'Kurzbeschreibung',type:'text'},{key:'description',label:'Details',type:'longtext'},{key:'rank',label:'Priorität',type:'number'},{key:'visible',label:'Aktiv',type:'boolean'}];
+const record=(n,name,summary,description,rank,published=true)=>({id:id(n),published,values:{name,summary,description,rank,visible:true}});
+const team={id:id(11),name:'Team',fields,entries:[record(21,'Alex Morgan','Projektleitung','Alex koordiniert die Planung und begleitet Projekte von der ersten Idee bis zur Übergabe.',1),record(22,'Sam Fischer','Design','Sam entwickelt individuelle Gestaltungskonzepte mit Blick auf Funktion und Material.',2),record(23,'Interner Entwurf','Nicht veröffentlicht','Dieser Datensatz darf nicht exportiert werden.',3,false)]};
+const projects={id:id(12),name:'Referenzen',fields,entries:[record(31,'Studio am Park','Architektur','Ein Beispielprojekt mit offenen Räumen und klarer Formensprache.',1),record(32,'Atelier Nord','Interior','Eine beispielhafte Innenraumgestaltung mit natürlichen Materialien.',2)]};
+const base={...blankPage('Northline Studio'),design:{...defaultDesign},theme:{primary:'#35483c',tint:'#e5e9df'}};
+const heading={...createBlock('heading','demo-title'),level:1,text:'Northline Studio – Team & Referenzen',styles:{color:'var(--cf-primary)'}};
+let project={id:id(1),name:'Northline Studio',revision:0,pages:[{id:id(2),name:'Startseite',slug:'/',document:{...base,blocks:[{...createBlock('section','demo-intro'),children:[heading,{...createBlock('text','demo-text'),text:'Beispiel für automatisch erzeugte Inhaltslisten und Detailseiten.'}]}]},collections:[team,projects],bindings:[team,projects].map(c=>({collectionId:c.id,heading:c.name,titleField:'name',bodyField:'summary',imageField:'',columns:2,sortField:'rank',sortOrder:'asc',details:true,detailBodyField:'description'}))}]};
+project=ensureSharedLayout(project);project=configureNavigation(project,[id(2)]);
+const out=process.argv[2]??'contentforge-content-details.zip';writeFileSync(out,exportSite(validateProject(project)));console.log(out);

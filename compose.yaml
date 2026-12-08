@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: contentforge
+      POSTGRES_USER: contentforge
+      POSTGRES_PASSWORD: contentforge_local
+    ports:
+      - '127.0.0.1:5435:5432'
+    volumes:
+      - contentforge_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U contentforge -d contentforge']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  contentforge_pg:

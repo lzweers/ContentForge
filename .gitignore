@@ -1,0 +1,10 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.env*
+!.env.example
+examples/generated/
+coverage/
+
+# Local development media storage (never commit uploaded files)
+.contentforge-data/

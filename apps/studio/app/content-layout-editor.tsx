@@ -1,0 +1,20 @@
+"use client";
+import {useState} from 'react';
+import {findBlock,type Block} from '@contentforge/document';
+import {renderDocument} from '@contentforge/renderer';
+import {captureLayout,instantiateLayout,layoutNodes,layoutSlots,type ContentLayout,type LayoutSlot} from '../server/content-layout';
+import type {Collection,Entry} from '../server/content-model';
+import type {Page} from '../server/project-model';
+import {PageThumbnail} from './page-templates';
+import {resolveMedia,type MediaSources} from '../../../packages/document/src/media-references';
+const slotNames:Record<LayoutSlot,string>={text:'Text',src:'Bildquelle',alt:'Alt-Text'};
+export function ContentLayoutEditor({label,layout,onChange,collection,pages,target,entry,sources,busy}:{label:string;layout?:ContentLayout;onChange:(layout:ContentLayout|undefined)=>void;collection:Collection;pages:Page[];target:Page;entry?:Entry;sources:MediaSources;busy:boolean}){
+ const [sourceId,setSourceId]=useState(target.id),[nodeId,setNodeId]=useState(''),[error,setError]=useState('');
+ const source=pages.find(p=>p.id===sourceId)??target;
+ const nodes=source.document.blocks.flatMap(layoutNodes).filter(b=>b.type==='container');
+ const selected=findBlock(source.document.blocks,nodeId);
+ function capture(){if(!selected)return;try{onChange(captureLayout(selected,source.document));setError('');}catch(e){setError(e instanceof Error?e.message:'Layout konnte nicht übernommen werden.');}}
+ function map(b:Block,slot:LayoutSlot,field:string){if(!layout)return;onChange({...layout,mappings:[...layout.mappings.filter(m=>m.nodeId!==b.id||m.slot!==slot),...(field?[{nodeId:b.id,slot,field}]:[])]});}
+ let preview:string|undefined;if(layout){try{let i=0;const root=entry?instantiateLayout(layout,entry,()=>`layout-preview-${++i}`):layout.root;preview=renderDocument(resolveMedia({...target.document,blocks:[root]},sources,false)).preview;}catch{/* Incomplete drafts are validated on save. */}}
+ return <details className="cf-content-editor"><summary>{label} · {layout?'Eigenes Layout':'Standard'}</summary><p className="muted">Gestalte einen Container im Editor, speichere die Seite und übernimm ihn hier als unabhängige Layout-Kopie. Die Ursprungsseite bleibt unverändert. Spätere Änderungen am Original werden erst nach erneuter Übernahme wirksam.</p><div className="cf-content-fields"><label className="field">Vorlagen-Seite<select value={source.id} onChange={e=>{setSourceId(e.target.value);setNodeId('');}}>{pages.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><label className="field">Container auswählen<select value={nodeId} onChange={e=>setNodeId(e.target.value)}><option value="">Bitte auswählen</option>{nodes.map(b=><option key={b.id} value={b.id}>{b.name} · {b.id}</option>)}</select></label></div><div className="action-row"><button type="button" className="secondary" disabled={busy||!selected} onClick={capture}>Container als Layout übernehmen</button>{layout&&<button type="button" className="secondary" disabled={busy} onClick={()=>{onChange(undefined);setError('');}}>Standardlayout verwenden</button>}</div>{error&&<p role="alert" className="cf-content-error">{error}</p>}{layout&&<><h4>Felder zuordnen</h4><div className="cf-content-fields">{layoutNodes(layout.root).flatMap(b=>layoutSlots(b).map(slot=><label key={b.id+slot} className="field">{b.name} · {slotNames[slot]}<select disabled={busy} value={layout.mappings.find(m=>m.nodeId===b.id&&m.slot===slot)?.field??''} onChange={e=>map(b,slot,e.target.value)}><option value="">Fest eingetragener Inhalt</option>{collection.fields.filter(f=>slot==='src'?f.type==='image':f.type!=='image').map(f=><option key={f.key} value={f.key}>{f.label}</option>)}</select></label>))}</div>{preview&&<div className="cf-content-layout-preview"><p className="muted">{entry?'Vorschau mit erstem sichtbaren Datensatz':'Vorschau ohne veröffentlichte Daten'}</p><PageThumbnail html={preview} title={label}/></div>}<p className="muted">Leere Bildfelder zeigen ein Platzhalterbild. Detail- bzw. Rücklinks ergänzt ContentForge automatisch. Maximal 40 Elemente je Layout; das Dokumentlimit gilt weiterhin.</p></>}</details>;
+}

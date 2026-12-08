@@ -1,0 +1,33 @@
+# EXAMPLE ONLY. Do not rename or deploy before docs/staging-deployment.md gates pass.
+# A Render web service has a publicly reachable endpoint even if Studio requires login.
+services:
+  - type: web
+    name: contentforge-staging
+    runtime: node
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:staging
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    disk:
+      name: contentforge-staging-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: CF_DEPLOYMENT
+        value: staging
+      - key: CF_STAGING_APPROVED
+        value: 'no'
+      - key: CF_STAGING_ACCESS_KEY
+        sync: false
+      - key: CF_PUBLIC_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CF_MEDIA_MODE
+        value: local
+      - key: CF_MEDIA_DIR
+        value: /var/data/contentforge/media

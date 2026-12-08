@@ -1,0 +1,10 @@
+{
+  "name": "@contentforge/renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@contentforge/document": "0.1.0"
+  }
+}

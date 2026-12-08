@@ -1,0 +1,50 @@
+{
+  "name": "contentforge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @contentforge/studio",
+    "build": "npm run build -w @contentforge/studio",
+    "start": "npm run start -w @contentforge/studio",
+    "test": "node --experimental-strip-types --import ./tests/local-storage-env.mjs --test tests/core.test.mjs tests/media.test.mjs tests/projects.test.mjs tests/backup.test.mjs tests/auth.test.mjs tests/workspaces.test.mjs tests/cloud-media.test.mjs tests/deployment.test.mjs tests/staging-gateway.test.mjs",
+    "typecheck:core": "tsc -p tsconfig.core.json",
+    "typecheck": "npm run typecheck:core && npm run typecheck -w @contentforge/studio",
+    "lint": "eslint .",
+    "example": "node --experimental-strip-types examples/export.mjs",
+    "example:quality": "node --experimental-strip-types examples/quality-audit.mjs",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose stop",
+    "dev:local": "npm run db:up && npm run dev",
+    "db:status": "docker compose ps",
+    "backup:create": "node scripts/local-backup.mjs create",
+    "backup:verify": "node scripts/local-backup.mjs verify",
+    "backup:restore-copy": "node scripts/local-backup.mjs restore-copy",
+    "auth:setup": "node --experimental-strip-types scripts/local-auth.mjs setup",
+    "auth:reset": "node --experimental-strip-types scripts/local-auth.mjs reset",
+    "workspace:list": "node --experimental-strip-types scripts/local-workspaces.mjs list",
+    "workspace:add": "node --experimental-strip-types scripts/local-workspaces.mjs add",
+    "workspace:reset": "node --experimental-strip-types scripts/local-workspaces.mjs reset",
+    "workspace:disable": "node --experimental-strip-types scripts/local-workspaces.mjs disable",
+    "media:cloud:sync": "node --experimental-strip-types scripts/cloud-media.mjs sync",
+    "media:cloud:check": "node --experimental-strip-types scripts/cloud-media.mjs check",
+    "start:staging": "node --experimental-strip-types scripts/staging-start.mjs",
+    "test:integration": "node scripts/integration-test.mjs",
+    "test:production": "node --experimental-strip-types scripts/production-smoke.mjs",
+    "staging:key": "node scripts/staging-key.mjs",
+    "start:staging:bootstrap": "node scripts/staging-disk-bootstrap.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.4.0",
+    "@types/node": "^22.0.0"
+  }
+}
