@@ -8,3 +8,7 @@ coverage/
 
 # Local development media storage (never commit uploaded files)
 .contentforge-data/
+
+# Static playground output
+/playground/out/
+/playground/next-env.d.ts

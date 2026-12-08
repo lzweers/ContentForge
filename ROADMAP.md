@@ -27,7 +27,7 @@ Planungsstand: 8. Dezember 2026 | Zielrelease: v1.0.0 | Status: geplant
 
 ## Aktueller Arbeitsstand (v0.6.2.2)
 
-- Vorlagenbibliothek: neun Branchenprojekte, 21 Seitenvorlagen, gemeinsame Navigation und echte CMS-Beiträge im Journal. GitHub CI für v0.6.2.1 laut Abnahme erfolgreich; neue Version erneut in CI prüfen. Kostenloses Playground-Hosting vor kostenpflichtigem Staging, noch nicht implementiert.
+- Vorlagenbibliothek: neun Branchenprojekte, 21 Seitenvorlagen, gemeinsame Navigation und echte CMS-Beiträge im Journal. GitHub CI für v0.6.2.1 laut Abnahme erfolgreich; neue Version erneut in CI prüfen. Kostenloses Playground-Hosting vor kostenpflichtigem Staging: Browser-Modus implementiert, statischer Build, reale Browser-Abnahme und Render-Veröffentlichung noch zu bestätigen.
 
 - Deployment I Vorbereitung: separater Staging-Gateway, geschlossener Disk-Bootstrap, echte Production-Smoke-Abnahme in CI. Noch keine Online-Installation; echte DB-/Build-/Restore- und Hosting-Gates bleiben offen. Danach v0.6.3 Smart Layouts & Quick Start.
 

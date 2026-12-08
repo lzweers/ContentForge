@@ -14,7 +14,7 @@
     "dev": "npm run dev -w @contentforge/studio",
     "build": "npm run build -w @contentforge/studio",
     "start": "npm run start -w @contentforge/studio",
-    "test": "node --experimental-strip-types --import ./tests/local-storage-env.mjs --test tests/core.test.mjs tests/media.test.mjs tests/projects.test.mjs tests/backup.test.mjs tests/auth.test.mjs tests/workspaces.test.mjs tests/cloud-media.test.mjs tests/deployment.test.mjs tests/staging-gateway.test.mjs",
+    "test": "node --experimental-strip-types --import ./tests/local-storage-env.mjs --test tests/core.test.mjs tests/media.test.mjs tests/projects.test.mjs tests/backup.test.mjs tests/auth.test.mjs tests/workspaces.test.mjs tests/cloud-media.test.mjs tests/deployment.test.mjs tests/staging-gateway.test.mjs tests/playground.test.mjs",
     "typecheck:core": "tsc -p tsconfig.core.json",
     "typecheck": "npm run typecheck:core && npm run typecheck -w @contentforge/studio",
     "lint": "eslint .",
@@ -39,7 +39,9 @@
     "test:integration": "node scripts/integration-test.mjs",
     "test:production": "node --experimental-strip-types scripts/production-smoke.mjs",
     "staging:key": "node scripts/staging-key.mjs",
-    "start:staging:bootstrap": "node scripts/staging-disk-bootstrap.mjs"
+    "start:staging:bootstrap": "node scripts/staging-disk-bootstrap.mjs",
+    "build:playground": "next build playground",
+    "typecheck:playground": "tsc -p playground/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

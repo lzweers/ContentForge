@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.2.3 — Public Playground
+
+- Separater statischer Next.js-Einstieg mit gemeinsamer Studio-Oberfläche, IndexedDB-Projekt-/Medien-/Vorlagenspeicher, Revisionskontrolle, Quoten und bestätigtem Reset. Keine echte Anmeldung oder Server-API im Playground.
+- CI erweitert um statischen Build und echten Chromium-Abnahmetest; Hosting-Anleitung in docs/playground-deployment.md. Keine neuen npm-Abhängigkeiten oder Datenbankmigration. Statischer Production Build und reale Browser-Abnahme noch in CI zu bestätigen.
+
 ## v0.6.2.2 — Website & Page Template Library
 
 - Neun vollständige Branchen-Websites, 21 Seitenvorlagen, visuelle Kataloge mit Suche und Kategorien, neun eigene eingebettete Branchenillustrationen. Bestehende Projekte bleiben unverändert.

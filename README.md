@@ -1,8 +1,12 @@
-# ContentForge Studio · v0.6.2.2
+# ContentForge Studio · v0.6.2.3
 
 > Build visually. Own your code.
 
 Lokaler Alpha-Starter einer visuellen Webentwicklungsplattform. Kein produktionsreifes CMS. Der Framework-neutrale Document Core und der HTML/CSS-Generator sind bereits eigenständig verwendbar. Das Next.js-Studio ist für den lokalen Betrieb vorgesehen.
+
+## Public Playground (v0.6.2.3)
+
+Anmeldungsfreier statischer Browser-Modus: `npm run build:playground` erzeugt `playground/out`. Keine Server-API oder Datenbank für diese Demo. Abnahme und Render-Konfiguration: [docs/playground-deployment.md](docs/playground-deployment.md). Hosting-Freigabe erst nach grüner CI und Browser-Abnahme.
 
 ## Website & Page Template Library (v0.6.2.2)
 

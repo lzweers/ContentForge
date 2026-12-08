@@ -1,5 +1,5 @@
 'use client';
-import { LogoutButton, VersionLabel, usePrincipal } from './auth-gate';
+import { LogoutButton, VersionLabel, usePrincipal, useEnvironment } from './auth-gate';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { findBlock, registry, updateBlock, validateDocument, locateBlock, insertRelative, insertBlock, removeSelection, moveBlock, moveRelative, createBlock, cloneBlock, createComposition, createHistory, commitHistory, undoHistory, redoHistory, kinds, type Kind, type Composition, type DropPosition, type Block, defaultDesign, themedNewBlock, type Document } from '@contentforge/document';
 import { RestrictedWorkspace } from './restricted-workspace';
@@ -55,6 +55,7 @@ function FullWorkspace(){
  return mode==='legacy'?<Studio onProjects={()=>setMode('projects')}/>:mode==='managed'&&managed?<Studio key={managed.page.id} managed={managed} onProjects={()=>setMode('projects')}/>:<ProjectHub initialProject={lastProject} initialSection={lastSection} onLegacy={()=>{setLastProject(null);setMode('legacy');}} onEdit={open}/>;
 }
 function Studio({managed,onProjects}:{managed?:ManagedPage;onProjects:()=>void}){
+ const playground=useEnvironment()==='playground';
  const [history,setHistory]=useState(()=>createHistory(managed?.page.document??northline));const doc=history.present;
  const [selected,setPrimarySelected]=useState(managed?.page.document.blocks[0]?.id??'hero-title');const [view,setView]=useState<View>(managed?'editor':'overview');const [tab,setTab]=useState<Tab>('preview');const [width,setWidth]=useState('desktop');const [status,setStatus]=useState('');
  const [extraSelection,setExtraSelection]=useState<string[]>([]);const [revealSelection,setRevealSelection]=useState(0);
@@ -79,11 +80,11 @@ function Studio({managed,onProjects}:{managed?:ManagedPage;onProjects:()=>void})
  },[managed]);
  const validation=useMemo(()=>validateDocument(doc),[doc]);
  useEffect(()=>{
-  if(managed){setStorage(doc===savedDoc?'In PostgreSQL gespeichert':'Nicht gespeichert – Autosave oder Seite speichern');return;}
+  if(managed){setStorage(doc===savedDoc?(playground?'Im Browser gespeichert':'In PostgreSQL gespeichert'):'Nicht gespeichert – Autosave oder Seite speichern');return;}
   if(!ready||storageLocked)return;
   if(!validation.ok){setStorage('Ungültige Änderungen nicht gespeichert');return;}
   try{const raw=JSON.stringify(doc);if(raw.length>maxDraft)throw new Error('size');localStorage.setItem(draftKey,raw);setStorage('Lokal gespeichert');}catch{setStorage('Speichern fehlgeschlagen – JSON exportieren');}
- },[doc,ready,storageLocked,validation,managed,savedDoc]);
+ },[doc,ready,storageLocked,validation,managed,savedDoc,playground]);
  /* eslint-enable react-hooks/set-state-in-effect */
  const block=findBlock(doc.blocks,selected);const loc=locateBlock(doc.blocks,selected);
  const gallery=galleryTarget(doc,selected);
@@ -172,7 +173,7 @@ function Studio({managed,onProjects}:{managed?:ManagedPage;onProjects:()=>void})
  async function copy(){if(!result.data||tab==='preview'||!media.ready)return;try{await navigator.clipboard.writeText(result.data[tab]);setStatus('Code kopiert.');}catch{setStatus('Kopieren nicht verfügbar – bitte Code markieren.');}}
  const siblings=loc?(loc.parentId===null?doc.blocks:findBlock(doc.blocks,loc.parentId)?.children??[]):[];
  const structural=ready&&validation.ok;
- const saveManaged=useCallback(async()=>{if(!managed||savingRef.current||!validation.ok)return;const snapshot=doc;attempted.current=snapshot;savingRef.current=true;setSaving(true);try{const p=await persistPage(managed.project,managed.page.id,snapshot);const actual=p.pages.find(page=>page.id===managed.page.id)!.document;const normalized=JSON.stringify(actual)!==JSON.stringify(snapshot);if(normalized)setHistory(h=>h.present===snapshot?{...h,present:actual}:h);setSavedDoc(normalized?actual:snapshot);managed.onSaved(p);setStatus('Seite in PostgreSQL gespeichert.');}catch(e){setStatus(e instanceof Error?e.message:'Speichern fehlgeschlagen.');}finally{savingRef.current=false;setSaving(false);}},[managed,validation.ok,doc]);
+ const saveManaged=useCallback(async()=>{if(!managed||savingRef.current||!validation.ok)return;const snapshot=doc;attempted.current=snapshot;savingRef.current=true;setSaving(true);try{const p=await persistPage(managed.project,managed.page.id,snapshot);const actual=p.pages.find(page=>page.id===managed.page.id)!.document;const normalized=JSON.stringify(actual)!==JSON.stringify(snapshot);if(normalized)setHistory(h=>h.present===snapshot?{...h,present:actual}:h);setSavedDoc(normalized?actual:snapshot);managed.onSaved(p);setStatus(playground?'Seite im Browser gespeichert.':'Seite in PostgreSQL gespeichert.');}catch(e){setStatus(e instanceof Error?e.message:'Speichern fehlgeschlagen.');}finally{savingRef.current=false;setSaving(false);}},[managed,validation.ok,doc,playground]);
  useEffect(()=>{if(!managed||!autoSave||saving||navigating||newPage||inlineEditing||!validation.ok||doc===savedDoc||attempted.current===doc)return;const timer=window.setTimeout(()=>void saveManaged(),1000);return ()=>window.clearTimeout(timer);},[managed,autoSave,saving,navigating,newPage,inlineEditing,validation.ok,doc,savedDoc,saveManaged]);
  async function navigate(destination:string|'exit',input?:NewPage){
   if(!managed||savingRef.current){if(input)throw new Error('Speicherung läuft bereits. Bitte erneut versuchen.');return;}

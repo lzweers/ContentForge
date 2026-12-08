@@ -1,4 +1,4 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
-export default defineConfig([...nextVitals, ...nextTs, {settings:{next:{rootDir:'apps/studio/'}}}, globalIgnores(['**/.next/**','**/next-env.d.ts','examples/generated/**'])]);
+export default defineConfig([...nextVitals, ...nextTs, {settings:{next:{rootDir:'apps/studio/'}}}, globalIgnores(['**/.next/**','**/next-env.d.ts','examples/generated/**','playground/out/**'])]);
