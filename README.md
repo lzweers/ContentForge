@@ -1,8 +1,14 @@
-# ContentForge Studio · v0.6.2.1
+# ContentForge Studio · v0.6.2.2
 
 > Build visually. Own your code.
 
 Lokaler Alpha-Starter einer visuellen Webentwicklungsplattform. Kein produktionsreifes CMS. Der Framework-neutrale Document Core und der HTML/CSS-Generator sind bereits eigenständig verwendbar. Das Next.js-Studio ist für den lokalen Betrieb vorgesehen.
+
+## Website & Page Template Library (v0.6.2.2)
+
+- Neun vollständige Branchen-Websites mit gemeinsamen Headern/Footern, realer Navigation, eigenen lokal eingebetteten Branchenillustrationen und bearbeitbaren Beispielinhalten. Journal mit drei echten CMS-Einträgen und generierten Detailseiten.
+- 21 Seitenvorlagen mit Suche, Kategorien, Namens-/URL-Vorschlag und optionaler Aufnahme ins bestehende zentrale Menü. Keine echten Buchungs- oder Kontaktformulare. Rechtliche Seiten sind Ausfüllhilfen. Beispiel-Websites starten mit `noindex`; Inhalte und SEO vor Veröffentlichung prüfen.
+- Öffentlicher browserlokaler Playground bleibt nächster Deployment-Schritt; dieses Update aktiviert kein Hosting.
 
 ## Deployment I — Protected Staging Preparation (v0.6.2.1)
 

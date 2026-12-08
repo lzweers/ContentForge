@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.2.2 — Website & Page Template Library
+
+- Neun vollständige Branchen-Websites, 21 Seitenvorlagen, visuelle Kataloge mit Suche und Kategorien, neun eigene eingebettete Branchenillustrationen. Bestehende Projekte bleiben unverändert.
+- Blog mit drei CMS-Einträgen und generierten Detailseiten; gemeinsame Navigation, Footer und automatisch vorgeschlagene konfliktfreie URLs.
+- Fiktive Inhalte, rechtliche Ausfüllhilfen und `noindex` für neue Branchenprojekte. Keine neue Abhängigkeit oder Datenbankmigration. Playground und kostenloses statisches Hosting folgen separat.
+
 ## v0.6.2.1 — Deployment I: Protected Staging Preparation
 
 - Separater HTTP-Zugangsschutz vor dem loopback-gebundenen Next-Prozess, feste Origin, no-store, Header-Allowlist, nur exakter Healthcheck ohne Zugangsschlüssel. Expliziter Schlüssel und Freigabe erforderlich.

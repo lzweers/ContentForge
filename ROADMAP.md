@@ -13,7 +13,9 @@ Planungsstand: 8. Dezember 2026 | Zielrelease: v1.0.0 | Status: geplant
 | 1 | v0.6.1 Smart Editor & UX | Direktes Textbearbeiten, Kontextleiste, Bildwechsel, Einfügezonen, Breitenänderung, Easy/Advanced, Gruppenoperationen und History. Lock/Hide, weitere Drag-and-Drop-Verbesserungen und vollständige Tastatur-/Touch-Abnahme bleiben Folgearbeit. |
 | 1a | v0.6.1.1 Workspace & UX Refinement | Gemeinsamer sichtbarer Katalog und Hierarchie in Easy/Advanced, separate Suche, aufklappbare Panels, Breitenanpassung, Fokusmodus, Browserpräferenzen, synchronisierte Auswahl, progressive Gestaltung. |
 | 2 | v0.6.2 Clean Code Engine | Renderer-Audit mit Referenzexporten; semantisches HTML, sichere Wrapper-Reduktion ohne Layoutregression, stabile lesbare Klassen, CSS-Deduplizierung, bedarfsgerechtes JS, formatierter und optional minimierter Export; Quality Analyzer mit DOM-Tiefe, Elementanzahl, Dateigrößen, IDs, Alt-Text und zugänglichen Hinweisen. |
-| 3 | Deployment I | Geschütztes Staging auf Render als Production Build einer Entwicklungsversion, separate DB und Medien, nur synthetische Testdaten/Einladungen. Erst nach echter DB-, Rollen-, Tenant-, Restore-, Build-, Abhängigkeits-, Abuse-, HTTPS- und Hosting-Abnahme. Kein `next dev` im Internet. |
+| 3 | v0.6.2.2 Website & Page Template Library | Neun vollständige Beispiel-Websites, 21 Seitenvorlagen, visuelle Auswahl, Suche und CMS-Blog. |
+| 3a | v0.6.2.3 Public Playground | Kostenloser browserlokaler Demo-Modus, isolierte Daten, sichere Vorschau, Export, Reset, keine Server-Secrets oder Kundendaten. Statisches Hosting erst nach Abnahme. |
+| 3b | Deployment I | Kostenloser statischer Playground (Render oder Alternative) innerhalb Freikontingent. Vollständiges geschütztes Cloud-Staging später, nur nach Restore-, Sicherheits-, Abuse-, HTTPS- und Hosting-Abnahme und Zustimmung zu Kosten. Kein `next dev` im Internet. |
 | 4 | v0.6.3 Smart Layouts & Quick Start | Responsive Layouts, Vorlagen-/Sektionsbibliothek, Markenkit, Website-Assistent, Onboarding, Live-Komponenten mit kontrollierter Synchronisierung, offene Editor-Verbesserungen. |
 | 5 | v0.7 Integration Hub | REST, Secrets, Mapping, Sync, Cache und Fehlerzustände, simulierte Recruiting-Integration; echte externe APIs nur autorisiert. |
 | 6 | v0.8 Developer Studio | Code-Inspektor, CSS-Werkzeuge, HTML/CSS/JS- und begrenzter React/TS-Export, keine beliebige Codeausführung. Vollständiges öffentliches Component SDK nach v1.0. |
@@ -23,7 +25,9 @@ Planungsstand: 8. Dezember 2026 | Zielrelease: v1.0.0 | Status: geplant
 
 **Messbare Ziele (nicht bereits erreicht):** einfache Referenzwebsite in unter 10 Minuten, Unterseite in unter 30 Sekunden, direkte Text-/Bildbearbeitung, responsive Grundlayouts ohne manuelle Anpassung, statischer Export ohne Studio-Runtime, valides HTML und keine unnötigen Wrapper in geprüften Grundkomponenten, Lighthouse Performance ≥ 90 bei optimierten Referenzseiten, WCAG 2.2 AA als Entwicklungsziel, kein Datenverlust in Abnahmeszenarien. Vergleich mit aktuellen Buildern anhand gleicher Inhalte, Aufgaben, Zeit, Fehlern, Hilfebedarf und Zufriedenheit; keine ungemessenen Wettbewerbsvorteile behaupten. Diese Prioritäten ersetzen ältere Termin- und SDK-/Blueprint-Pläne unten, ohne Sicherheitsgates aufzuheben.
 
-## Aktueller Arbeitsstand (v0.6.2.1)
+## Aktueller Arbeitsstand (v0.6.2.2)
+
+- Vorlagenbibliothek: neun Branchenprojekte, 21 Seitenvorlagen, gemeinsame Navigation und echte CMS-Beiträge im Journal. GitHub CI für v0.6.2.1 laut Abnahme erfolgreich; neue Version erneut in CI prüfen. Kostenloses Playground-Hosting vor kostenpflichtigem Staging, noch nicht implementiert.
 
 - Deployment I Vorbereitung: separater Staging-Gateway, geschlossener Disk-Bootstrap, echte Production-Smoke-Abnahme in CI. Noch keine Online-Installation; echte DB-/Build-/Restore- und Hosting-Gates bleiben offen. Danach v0.6.3 Smart Layouts & Quick Start.
 
